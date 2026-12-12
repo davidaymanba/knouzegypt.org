@@ -70,8 +70,8 @@
     </script>
     
     <!-- JS (deferred) -->
-    <script src="js/translations.min.js?v=1.0.3" defer></script>
-    <script src="js/main.min.js?v=1.0.2" defer></script>
+    <script src="js/translations.min.js?v=1.1.0" defer></script>
+    <script src="js/main.min.js?v=1.1.0" defer></script>
     
     <!-- Structured Data - Organization -->
     <script type="application/ld+json">
@@ -176,6 +176,7 @@
                             <li><a href="servants.html" data-i18n="nav_services_servants">خدمات الخدام</a></li>
                         </ul>
                     </li>
+                    <li><a href="activities.html" data-i18n="nav_activities">الأنشطة والفعاليات</a></li>
                     <li><a href="contact.html" data-i18n="nav_contact">تواصل معنا</a></li>
                 </ul>
             </nav>
@@ -187,7 +188,7 @@
         <div class="slider-container" id="heroSlider">
             <div class="slide active">
                 <picture class="hero-photo">
-                    <img src="media/discipleship.jpeg" alt="أطفال كنوز في لقاء التلمذة" width="1280" height="853" fetchpriority="high" decoding="async">
+                    <img data-edit-img="index-1" src="media/discipleship.jpeg" alt="أطفال كنوز في لقاء التلمذة" width="1280" height="853" fetchpriority="high" decoding="async">
                 </picture>
                 <div class="slide-content">
                     <div class="hero-caption">
@@ -203,7 +204,7 @@
             
             <div class="slide">
                 <picture class="hero-photo">
-                    <img src="media/campis.jpg" alt="أطفال كنوز يشاركون في أنشطة المؤتمر" width="1280" height="853" loading="lazy" fetchpriority="low" decoding="async">
+                    <img data-edit-img="index-2" src="media/campis.jpg" alt="أطفال كنوز يشاركون في أنشطة المؤتمر" width="1280" height="853" loading="lazy" fetchpriority="low" decoding="async">
                 </picture>
                 <div class="slide-content">
                     <div class="hero-caption">
@@ -219,7 +220,7 @@
             
             <div class="slide">
                 <picture class="hero-photo">
-                    <img src="media/photos%20children/5965053814698528146.jpg" alt="أطفال كنوز يشاركون في أنشطة جماعية" width="1280" height="853" loading="lazy" fetchpriority="low" decoding="async">
+                    <img data-edit-img="index-3" src="media/photos%20children/5965053814698528146.jpg" alt="أطفال كنوز يشاركون في أنشطة جماعية" width="1280" height="853" loading="lazy" fetchpriority="low" decoding="async">
                 </picture>
                 <div class="slide-content">
                     <div class="hero-caption">
@@ -254,7 +255,7 @@
             
             <div class="video-wrapper">
                 <div class="video-container">
-                    <div class="youtube-facade" id="ytFacade" role="button" tabindex="0" aria-label="تشغيل الفيديو" style="position:relative;width:100%;padding-bottom:56.25%;background:#000 url('media/yt-thumb.jpg') center/cover no-repeat;cursor:pointer;border-radius:var(--radius-lg,12px);overflow:hidden;">
+                    <div class="youtube-facade" id="ytFacade" data-set-video data-video-id="cbjfbwX0FgQ" role="button" tabindex="0" aria-label="تشغيل الفيديو" style="position:relative;width:100%;padding-bottom:56.25%;background:#000 url('media/yt-thumb.jpg') center/cover no-repeat;cursor:pointer;border-radius:var(--radius-lg,12px);overflow:hidden;">
                         <svg style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:68px;height:48px;" viewBox="0 0 68 48"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55C3.97 2.33 2.27 4.81 1.48 7.74.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="red"/><path d="M45 24L27 14v20" fill="#fff"/></svg>
                     </div>
                 </div>
@@ -411,10 +412,10 @@
                     </div>
                     <p data-i18n="footer_description">خدمة إنسانية مسيحية تسعى لتوصيل محبة يسوع العملية واحتضان الأطفال الأيتام والمهمشين</p>
                     <div class="social-links">
-                        <a href="https://www.facebook.com/share/1D9j5HsZWC/" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="https://www.youtube.com/@knouzministry" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.facebook.com/share/1D9j5HsZWC/" aria-label="Facebook" data-set-href="facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram" data-set-href="instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@knouzministry" aria-label="YouTube" data-set-href="youtube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" aria-label="Twitter" data-set-href="twitter"><i class="fab fa-twitter"></i></a>
                     </div>
                 </div>
                 
@@ -424,6 +425,7 @@
                         <li><a href="index.html" data-i18n="nav_home">الرئيسية</a></li>
                         <li><a href="about.html" data-i18n="nav_about">من نحن</a></li>
                         <li><a href="services.html" data-i18n="nav_services">خدماتنا</a></li>
+                        <li><a href="activities.html" data-i18n="nav_activities">الأنشطة والفعاليات</a></li>
                         <li><a href="contact.html" data-i18n="nav_contact">تواصل معنا</a></li>
                     </ul>
                 </div>
@@ -446,11 +448,11 @@
                         </li>
                         <li>
                             <i class="fas fa-phone"></i>
-                            <a href="tel:+20-122-848-3723" dir="ltr">01228483723</a>
+                            <a href="tel:+20-122-848-3723" dir="ltr" data-set="phone">01228483723</a>
                         </li>
                         <li>
                             <i class="fas fa-envelope"></i>
-                            <a href="mailto:knouzministry@gmail.com">knouzministry@gmail.com</a>
+                            <a href="mailto:knouzministry@gmail.com" data-set="email">knouzministry@gmail.com</a>
                         </li>
                     </ul>
                 </div>
@@ -466,7 +468,7 @@
     </footer>
 
     <!-- WhatsApp Float Button -->
-    <a href="https://wa.me/201228483723?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%AE%D8%AF%D9%85%D8%A9%20%D9%83%D9%86%D9%88%D8%B2%F0%9F%91%8B%0A%D8%A7%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%A7%D9%84%D9%85%D8%B2%D9%8A%D8%AF%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="تواصل معنا عبر واتساب">
+    <a href="https://wa.me/201228483723?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%AE%D8%AF%D9%85%D8%A9%20%D9%83%D9%86%D9%88%D8%B2%F0%9F%91%8B%0A%D8%A7%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%A7%D9%84%D9%85%D8%B2%D9%8A%D8%AF%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85" class="whatsapp-float" data-set-wa target="_blank" rel="noopener noreferrer" aria-label="تواصل معنا عبر واتساب">
         <i class="fab fa-whatsapp"></i>
         <span class="whatsapp-tooltip">تواصل معنا 💬</span>
     </a>

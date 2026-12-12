@@ -11,6 +11,11 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
 RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 
+# Serve the main pages through render.php so edits from the admin panel apply.
+# (render.php falls back to the plain .html page if anything goes wrong.)
+RewriteRule ^$ render.php?page=index [L,QSA]
+RewriteRule ^(index|about|vision|values|services|children|women|servants|activities|contact)(?:\.html)?$ render.php?page=$1 [L,QSA]
+
 # Remove .html extension
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}.html -f

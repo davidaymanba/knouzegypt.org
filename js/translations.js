@@ -19,6 +19,7 @@ const translations = {
         nav_services_children: "خدمات الأطفال",
         nav_services_women: "خدمات السيدات",
         nav_services_servants: "خدمات الخدام",
+        nav_activities: "الأنشطة والفعاليات",
         nav_contact: "تواصل معنا",
         
         // Home Page
@@ -348,6 +349,7 @@ const translations = {
         nav_services_children: "Children Services",
         nav_services_women: "Women Services",
         nav_services_servants: "Servants Services",
+        nav_activities: "Activities & Events",
         nav_contact: "Contact Us",
         
         // Home Page

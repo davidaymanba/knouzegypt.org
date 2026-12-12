@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>لوحة التحكم | الأنشطة والفعاليات - كنوز</title>
+  <link rel="icon" href="../media/logo-sm.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="admin.css?v=1.1.0" />
+</head>
+<body>
+  <!-- Login / first-run setup -->
+  <section class="auth" id="authView" hidden>
+    <form class="auth-card" id="authForm" autocomplete="on">
+      <img src="../media/logo-sm.png" alt="كنوز" width="80" height="80" />
+      <h1>لوحة تحكم الأنشطة والفعاليات</h1>
+      <p class="auth-hint" id="authHint">ادخل كلمة المرور للمتابعة</p>
+      <label class="field">
+        <span>كلمة المرور</span>
+        <input type="password" id="authPassword" autocomplete="current-password" required minlength="1" />
+      </label>
+      <label class="field" id="authConfirmWrap" hidden>
+        <span>تأكيد كلمة المرور</span>
+        <input type="password" id="authConfirm" autocomplete="new-password" />
+      </label>
+      <p class="form-error" id="authError" role="alert"></p>
+      <button type="submit" class="btn btn-primary btn-block" id="authSubmit">دخول</button>
+      <a href="../activities.html" class="auth-back"><i class="fas fa-arrow-right"></i> العودة للموقع</a>
+    </form>
+  </section>
+
+  <!-- Dashboard -->
+  <div class="app" id="appView" hidden>
+    <header class="topbar">
+      <div class="topbar-brand">
+        <img src="../media/logo-sm.png" alt="" width="40" height="40" />
+        <div>
+          <strong>كنوز</strong>
+          <span>الأنشطة والفعاليات</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a href="../activities.html" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fas fa-eye"></i><span>عرض الصفحة</span></a>
+        <button type="button" class="btn btn-ghost" id="pwBtn"><i class="fas fa-key"></i><span>كلمة المرور</span></button>
+        <button type="button" class="btn btn-ghost" id="logoutBtn"><i class="fas fa-sign-out-alt"></i><span>خروج</span></button>
+      </div>
+    </header>
+
+    <nav class="mainnav" id="mainNav" aria-label="أقسام لوحة التحكم">
+      <button type="button" class="active" data-view="events"><i class="fas fa-calendar-alt"></i> الأنشطة والفعاليات</button>
+      <button type="button" data-view="pages"><i class="fas fa-file-alt"></i> صفحات الموقع</button>
+      <button type="button" data-view="settings"><i class="fas fa-address-book"></i> التواصل والروابط</button>
+    </nav>
+
+    <main class="main" id="eventsView">
+      <div class="actions-row">
+        <button type="button" class="btn btn-primary" data-new="announcement"><i class="fas fa-bullhorn"></i> إعلان فعالية قادمة</button>
+        <button type="button" class="btn btn-secondary" data-new="album"><i class="fas fa-images"></i> ألبوم فعالية سابقة</button>
+      </div>
+
+      <div class="stats" id="stats"></div>
+
+      <div class="filters">
+        <div class="seg" role="tablist" id="viewTabs">
+          <button type="button" class="active" data-view="all">الكل</button>
+          <button type="button" data-view="upcoming">الإعلانات القادمة</button>
+          <button type="button" data-view="archive">الأرشيف والألبومات</button>
+          <button type="button" data-view="hidden">مخفي</button>
+        </div>
+        <select id="catFilter" aria-label="القسم">
+          <option value="">كل الأقسام</option>
+        </select>
+        <input type="search" id="searchBox" placeholder="بحث بالاسم أو المكان…" aria-label="بحث" />
+      </div>
+
+      <div class="list" id="list"></div>
+    </main>
+
+    <!-- Site pages editor -->
+    <main class="main main-wide" id="pagesView" hidden>
+      <div class="pages-layout">
+        <aside class="pages-nav" id="pagesNav" aria-label="الصفحات"></aside>
+        <section class="pages-editor" id="pagesEditor">
+          <div class="empty"><i class="fas fa-mouse-pointer"></i>اختر صفحة لتعديل نصوصها وصورها</div>
+        </section>
+      </div>
+      <div class="savebar" id="pagesSavebar" hidden>
+        <span class="savebar-status" id="pagesStatus"></span>
+        <button type="button" class="btn btn-ghost" id="pagesDiscard">تراجع عن التعديلات</button>
+        <button type="button" class="btn btn-primary" id="pagesSave"><i class="fas fa-save"></i> حفظ ونشر</button>
+      </div>
+    </main>
+
+    <!-- Contact details & links -->
+    <main class="main" id="settingsView" hidden>
+      <form id="settingsForm" class="settings" novalidate>
+        <fieldset class="card">
+          <legend><i class="fas fa-phone"></i> بيانات التواصل</legend>
+          <p class="hint">تتغير تلقائيًا في كل صفحات الموقع (الفوتر، صفحة تواصل معنا، زر الواتساب).</p>
+          <div class="grid-2">
+            <label class="field"><span>رقم التليفون</span><input name="phone" dir="ltr" inputmode="tel" /></label>
+            <label class="field"><span>رقم الواتساب <small>(زر الواتساب في كل الصفحات)</small></span><input name="whatsapp" dir="ltr" inputmode="tel" placeholder="201xxxxxxxxx" /></label>
+            <label class="field"><span>البريد الإلكتروني</span><input name="email" type="email" dir="ltr" /></label>
+            <label class="field"><span>رقم إنستاباي <small>(قسم التبرع)</small></span><input name="instapay" dir="ltr" inputmode="tel" /></label>
+          </div>
+        </fieldset>
+        <fieldset class="card">
+          <legend><i class="fas fa-share-alt"></i> صفحات السوشيال ميديا</legend>
+          <p class="hint">اترك الخانة فارغة لإخفاء الأيقونة من الموقع.</p>
+          <div class="grid-2">
+            <label class="field"><span><i class="fab fa-facebook"></i> فيسبوك</span><input name="facebook" type="url" dir="ltr" placeholder="https://" /></label>
+            <label class="field"><span><i class="fab fa-instagram"></i> إنستجرام</span><input name="instagram" type="url" dir="ltr" placeholder="https://" /></label>
+            <label class="field"><span><i class="fab fa-youtube"></i> يوتيوب</span><input name="youtube" type="url" dir="ltr" placeholder="https://" /></label>
+            <label class="field"><span><i class="fab fa-twitter"></i> تويتر / X</span><input name="twitter" type="url" dir="ltr" placeholder="https://" /></label>
+          </div>
+        </fieldset>
+        <fieldset class="card">
+          <legend><i class="fas fa-hand-holding-heart"></i> التبرع من خارج مصر</legend>
+          <div class="grid-2">
+            <label class="field"><span>رابط Venmo</span><input name="venmo" type="url" dir="ltr" placeholder="https://" /></label>
+            <label class="field"><span>رابط PayPal</span><input name="paypal" type="url" dir="ltr" placeholder="https://" /></label>
+          </div>
+        </fieldset>
+        <fieldset class="card">
+          <legend><i class="fab fa-youtube"></i> فيديو الصفحة الرئيسية</legend>
+          <label class="field"><span>رابط فيديو يوتيوب</span><input name="video" type="url" dir="ltr" placeholder="https://www.youtube.com/watch?v=…" /></label>
+        </fieldset>
+        <p class="form-error" id="settingsError" role="alert"></p>
+        <div class="settings-actions">
+          <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> حفظ</button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <!-- Event editor -->
+  <div class="drawer" id="editor" hidden>
+    <div class="drawer-backdrop" data-close></div>
+    <form class="drawer-panel" id="editorForm" novalidate>
+      <header class="drawer-head">
+        <h2 id="editorTitle">فعالية جديدة</h2>
+        <button type="button" class="icon-btn" data-close aria-label="إغلاق"><i class="fas fa-times"></i></button>
+      </header>
+
+      <div class="drawer-body">
+        <fieldset class="card">
+          <legend><i class="fas fa-info-circle"></i> البيانات الأساسية</legend>
+          <div class="grid-2">
+            <label class="field">
+              <span>القسم <b>*</b></span>
+              <select name="category" id="fCategory"></select>
+            </label>
+            <label class="field">
+              <span>اسم الفعالية <b>*</b></span>
+              <input name="title" required maxlength="200" placeholder="مثال: مؤتمر الخدام الصيفي 2026" />
+            </label>
+            <label class="field">
+              <span>تاريخ البداية</span>
+              <input type="date" name="date_start" />
+            </label>
+            <label class="field">
+              <span>تاريخ النهاية <small>(لو أكثر من يوم)</small></span>
+              <input type="date" name="date_end" />
+            </label>
+            <label class="field">
+              <span>المواعيد</span>
+              <input name="time" maxlength="120" placeholder="مثال: من 10 صباحًا إلى 4 عصرًا" />
+            </label>
+            <label class="field">
+              <span>المكان</span>
+              <input name="location" maxlength="200" placeholder="مثال: بيت المؤتمرات - أسيوط" />
+            </label>
+          </div>
+          <label class="field">
+            <span>وصف مختصر <small>(يظهر على الكارت)</small></span>
+            <textarea name="summary" rows="2" maxlength="400"></textarea>
+          </label>
+          <details class="more">
+            <summary>الاسم والتفاصيل بالإنجليزي (اختياري)</summary>
+            <label class="field">
+              <span>Event name (English)</span>
+              <input name="title_en" dir="ltr" maxlength="200" />
+            </label>
+            <label class="field">
+              <span>Details (English)</span>
+              <textarea name="details_en" dir="ltr" rows="3" maxlength="6000"></textarea>
+            </label>
+          </details>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend><i class="fas fa-bullhorn"></i> الإعلان</legend>
+          <label class="switch">
+            <input type="checkbox" name="announce" />
+            <span class="switch-ui"></span>
+            <span>يظهر في قسم <strong>الإعلانات القادمة</strong></span>
+          </label>
+          <div class="field">
+            <span>حالة الإعلان</span>
+            <div class="status-pick" id="statusPick">
+              <label><input type="radio" name="status" value="active" /><span class="st st-active"><i class="fas fa-circle"></i> نشط</span></label>
+              <label><input type="radio" name="status" value="closed" /><span class="st st-closed"><i class="fas fa-lock"></i> انتهى التسجيل</span></label>
+              <label><input type="radio" name="status" value="ended" /><span class="st st-ended"><i class="fas fa-flag-checkered"></i> انتهى الحدث</span></label>
+            </div>
+            <small class="hint">عند اختيار «انتهى الحدث» تنتقل الفعالية تلقائيًا من الإعلانات القادمة إلى ألبومات القسم التابع له، وتقدر تضيف صورها في أي وقت.</small>
+          </div>
+          <div class="field">
+            <span>صورة الإعلان / البوستر</span>
+            <div class="single-media" data-media="poster"></div>
+          </div>
+          <label class="field">
+            <span>تفاصيل الفعالية</span>
+            <textarea name="details" rows="5" maxlength="6000" placeholder="البرنامج، الفئة المستهدفة، ما يجب إحضاره…"></textarea>
+          </label>
+          <div class="grid-2">
+            <label class="field">
+              <span>قيمة الاشتراك <small>(اتركه فارغًا لو مجاني)</small></span>
+              <input name="price" maxlength="200" placeholder="مثال: 150 جنيه للفرد" />
+            </label>
+            <label class="field">
+              <span>رقم التواصل / واتساب</span>
+              <input name="contact_phone" dir="ltr" inputmode="tel" maxlength="30" placeholder="01xxxxxxxxx" />
+            </label>
+          </div>
+          <label class="field">
+            <span>طريقة التسجيل والتواصل</span>
+            <textarea name="registration" rows="2" maxlength="1000" placeholder="مثال: التسجيل عن طريق الواتساب أو مع خادم الكنيسة قبل 20 يونيو"></textarea>
+          </label>
+          <label class="field">
+            <span>رابط استمارة التسجيل <small>(اختياري – Google Form مثلًا)</small></span>
+            <input name="register_url" type="url" dir="ltr" maxlength="1000" placeholder="https://" />
+          </label>
+        </fieldset>
+
+        <fieldset class="card" id="albumCard">
+          <legend><i class="fas fa-images"></i> ألبوم الصور والفيديوهات</legend>
+          <div class="field">
+            <span>صورة الغلاف <small>(لو تركتها فارغة يتم استخدام أول صورة أو البوستر)</small></span>
+            <div class="single-media" data-media="cover"></div>
+          </div>
+          <div class="field">
+            <span>صور الألبوم <small id="photoCount"></small></span>
+            <label class="dropzone" id="photoDrop">
+              <input type="file" accept="image/*" multiple id="photoInput" />
+              <i class="fas fa-cloud-upload-alt"></i>
+              <strong>اضغط لاختيار الصور أو اسحبها هنا</strong>
+              <small>تقدر تختار صور كثيرة مرة واحدة · يتم تصغيرها تلقائيًا</small>
+            </label>
+            <div class="photo-grid" id="photoGrid"></div>
+          </div>
+          <div class="field">
+            <span>الفيديوهات</span>
+            <div class="video-add">
+              <input type="url" id="videoUrl" dir="ltr" placeholder="رابط فيديو يوتيوب أو فيسبوك" />
+              <button type="button" class="btn btn-secondary" id="videoAddBtn"><i class="fas fa-link"></i> إضافة رابط</button>
+              <label class="btn btn-ghost">
+                <i class="fas fa-file-video"></i> رفع فيديو
+                <input type="file" accept="video/mp4,video/webm,video/quicktime" id="videoInput" hidden />
+              </label>
+            </div>
+            <small class="hint" id="videoHint"></small>
+            <ul class="video-list" id="videoList"></ul>
+          </div>
+        </fieldset>
+
+        <fieldset class="card">
+          <legend><i class="fas fa-globe"></i> النشر</legend>
+          <label class="switch">
+            <input type="checkbox" name="published" />
+            <span class="switch-ui"></span>
+            <span>ظاهر للزوار على الموقع</span>
+          </label>
+        </fieldset>
+      </div>
+
+      <footer class="drawer-foot">
+        <p class="form-error" id="editorError" role="alert"></p>
+        <button type="button" class="btn btn-ghost" data-close>إلغاء</button>
+        <button type="submit" class="btn btn-primary" id="saveBtn"><i class="fas fa-save"></i> حفظ</button>
+      </footer>
+    </form>
+  </div>
+
+  <!-- Change password -->
+  <div class="drawer drawer-sm" id="pwDialog" hidden>
+    <div class="drawer-backdrop" data-close></div>
+    <form class="drawer-panel" id="pwForm">
+      <header class="drawer-head">
+        <h2>تغيير كلمة المرور</h2>
+        <button type="button" class="icon-btn" data-close aria-label="إغلاق"><i class="fas fa-times"></i></button>
+      </header>
+      <div class="drawer-body">
+        <label class="field"><span>كلمة المرور الحالية</span><input type="password" name="current" autocomplete="current-password" required /></label>
+        <label class="field"><span>كلمة المرور الجديدة <small>(8 أحرف على الأقل)</small></span><input type="password" name="new" autocomplete="new-password" minlength="8" required /></label>
+        <label class="field"><span>تأكيد كلمة المرور الجديدة</span><input type="password" name="confirm" autocomplete="new-password" minlength="8" required /></label>
+        <p class="form-error" id="pwError" role="alert"></p>
+      </div>
+      <footer class="drawer-foot">
+        <button type="button" class="btn btn-ghost" data-close>إلغاء</button>
+        <button type="submit" class="btn btn-primary">حفظ</button>
+      </footer>
+    </form>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- The site's own text, used as the default values in the pages editor -->
+  <script src="../js/translations.min.js"></script>
+  <script src="../js/secondary-photos.js"></script>
+  <script src="../js/women-photos.js"></script>
+  <script src="../js/leaders-photos.js"></script>
+  <script src="../js/activities-i18n.js"></script>
+  <script src="admin.js?v=1.1.1"></script>
+  <script src="pages.js?v=1.0.0"></script>
+</body>
+</html>

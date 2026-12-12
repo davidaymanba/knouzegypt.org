@@ -1,1 +1,8 @@
 .DS_Store
+
+# Admin panel runtime data (created on the server)
+data/*.json
+data/*.php
+data/*.lock
+uploads/*/
+.playwright-mcp/

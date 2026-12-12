@@ -1,0 +1,4 @@
+# Only the public feed is reachable; the shared library is not.
+<FilesMatch "^(lib|content-lib)\.php$">
+Require all denied
+</FilesMatch>

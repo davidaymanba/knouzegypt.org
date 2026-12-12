@@ -56,9 +56,9 @@
   (function(){var t=localStorage.getItem('knouzTheme')||'light';document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#0B0E14':'#B99359');})()
   </script>
   <!-- JS (deferred) -->
-  <script src="js/translations.min.js?v=1.0.2" defer></script>
+  <script src="js/translations.min.js?v=1.1.0" defer></script>
   <script src="js/women-photos.js?v=1.0.0" defer></script>
-  <script src="js/main.min.js?v=1.0.2" defer></script>
+  <script src="js/main.min.js?v=1.1.0" defer></script>
   
   <!-- Structured Data - BreadcrumbList -->
   <script type="application/ld+json">
@@ -124,6 +124,7 @@
                             <li><a href="servants.html" data-i18n="nav_services_servants">خدمات الخدام</a></li>
                         </ul>
                     </li>
+                    <li><a href="activities.html" data-i18n="nav_activities">الأنشطة والفعاليات</a></li>
                     <li><a href="contact.html" data-i18n="nav_contact">تواصل معنا</a></li>
                 </ul>
             </nav>
@@ -145,7 +146,7 @@
         <!-- Card 1 -->
         <div class="service-card-modern" data-aos="fade-up">
           <div class="card-image-wrapper">
-            <img src="media/photos%20female/5965053814698528169.jpg" alt="مؤتمر السيدات في كنوز" width="1280" height="853" loading="lazy" decoding="async" />
+            <img data-edit-img="women-1" src="media/photos%20female/5965053814698528169.jpg" alt="مؤتمر السيدات في كنوز" width="1280" height="853" loading="lazy" decoding="async" />
             <div class="card-overlay">
               <div class="card-icon">
                 <i class="fas fa-users"></i>
@@ -161,7 +162,7 @@
         <!-- Card 2 -->
         <div class="service-card-modern" data-aos="fade-up" data-aos-delay="100">
           <div class="card-image-wrapper">
-            <img src="media/photos%20female/ddd.jpg" alt="لقاءات دورية للسيدات في كنوز" width="1280" height="853" loading="lazy" decoding="async" />
+            <img data-edit-img="women-2" src="media/photos%20female/ddd.jpg" alt="لقاءات دورية للسيدات في كنوز" width="1280" height="853" loading="lazy" decoding="async" />
             <div class="card-overlay">
               <div class="card-icon">
                 <i class="fas fa-calendar-alt"></i>
@@ -177,7 +178,7 @@
         <!-- Card 3 -->
         <div class="service-card-modern" data-aos="fade-up" data-aos-delay="200">
           <div class="card-image-wrapper">
-            <img src="media/photos%20female/aaaa.jpg" alt="تدريب مهارات السيدات في كنوز" width="1280" height="853" loading="lazy" decoding="async" />
+            <img data-edit-img="women-3" src="media/photos%20female/aaaa.jpg" alt="تدريب مهارات السيدات في كنوز" width="1280" height="853" loading="lazy" decoding="async" />
             <div class="card-overlay">
               <div class="card-icon">
                 <i class="fas fa-tools"></i>
@@ -200,7 +201,7 @@
         <h2 class="section-title" id="womenGalleryTitle" data-i18n="women_gallery_title">لحظات من خدمة السيدات</h2>
         <p class="section-subtitle" data-i18n="women_gallery_subtitle">صور من لقاءات ومشاركات وأنشطة سيدات كنوز</p>
       </div>
-      <div class="women-photo-grid">
+      <div class="women-photo-grid" data-edit-gallery="women">
         <figure><img src="media/photos%20female/5965053814698528173.jpg" alt="السيدات يشاركن في نشاط جماعي مع فريق الخدمة" width="1280" height="853" loading="lazy" decoding="async"></figure>
         <figure><img src="media/photos%20female/5965053814698528163.jpg" alt="السيدات في لقاء للمشاركة والنقاش" width="1280" height="853" loading="lazy" decoding="async"></figure>
         <figure><img src="media/photos%20female/5965053814698528165.jpg" alt="مشاركة السيدات في نقاش جماعي" width="1280" height="853" loading="lazy" decoding="async"></figure>
@@ -251,10 +252,10 @@
           </div>
           <p><span data-i18n="footer_description">خدمة إنسانية مسيحية تسعى لتوصيل محبة يسوع العملية واحتضان الأطفال الأيتام والمهمشين</span></p>
           <div class="social-links">
-            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="Facebook" data-set-href="facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram" data-set-href="instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="YouTube" data-set-href="youtube"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="Twitter" data-set-href="twitter"><i class="fab fa-twitter"></i></a>
           </div>
         </div>
         <div class="footer-section">
@@ -263,6 +264,7 @@
             <li><a href="index.html" data-i18n="nav_home">الرئيسية</a></li>
             <li><a href="about.html" data-i18n="nav_about">من نحن</a></li>
             <li><a href="services.html" data-i18n="nav_services">خدماتنا</a></li>
+            <li><a href="activities.html" data-i18n="nav_activities">الأنشطة والفعاليات</a></li>
             <li><a href="contact.html" data-i18n="nav_contact">تواصل معنا</a></li>
           </ul>
         </div>
@@ -278,8 +280,8 @@
           <h4 data-i18n="footer_contact">تواصل معنا</h4>
           <ul class="footer-contact">
             <li><i class="fas fa-map-marker-alt"></i><span data-i18n="footer_location">أسيوط، مصر</span></li>
-            <li><i class="fas fa-phone"></i><span dir="ltr">01228483723</span></li>
-            <li><i class="fas fa-envelope"></i><span>knouzministry@gmail.com</span></li>
+            <li><i class="fas fa-phone"></i><span dir="ltr" data-set="phone">01228483723</span></li>
+            <li><i class="fas fa-envelope"></i><span data-set="email">knouzministry@gmail.com</span></li>
           </ul>
         </div>
       </div>
@@ -293,7 +295,7 @@
   </footer>
 
   <!-- WhatsApp Float Button -->
-  <a href="https://wa.me/201228483723?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%AE%D8%AF%D9%85%D8%A9%20%D9%83%D9%86%D9%88%D8%B2%F0%9F%91%8B%0A%D8%A7%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%A7%D9%84%D9%85%D8%B2%D9%8A%D8%AF%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="تواصل معنا عبر واتساب">
+  <a href="https://wa.me/201228483723?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%AE%D8%AF%D9%85%D8%A9%20%D9%83%D9%86%D9%88%D8%B2%F0%9F%91%8B%0A%D8%A7%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%A7%D9%84%D9%85%D8%B2%D9%8A%D8%AF%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85" class="whatsapp-float" data-set-wa target="_blank" rel="noopener noreferrer" aria-label="تواصل معنا عبر واتساب">
     <i class="fab fa-whatsapp"></i>
     <span class="whatsapp-tooltip">تواصل معنا 💬</span>
   </a>
